@@ -16,6 +16,7 @@ const MEDIA_FILE = path.join(DATA_DIR, 'media.json');
 const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 const SUBMISSIONS_FILE = path.join(DATA_DIR, 'submissions.json');
 const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
+const VISITS_FILE = path.join(DATA_DIR, 'visits.json');
 
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
@@ -56,7 +57,7 @@ function nextId(items) {
 function defaultSettings() {
   return {
     logo: '/images/logo-lumira.png',
-    companyName: 'Lumira Schoonmaken',
+    companyName: 'LUMIRAschoon',
     tagline: 'Professionele schoonmaak met oog voor detail',
     address: 'Lassuslaan 69, 8031 XB Zwolle, Nederland',
     phone: '+31 6 27120268',
@@ -65,12 +66,21 @@ function defaultSettings() {
     facebook: '',
     instagram: '',
     linkedin: '',
-    twitter: ''
+    twitter: '',
+    showVisitorCount: false
   };
 }
 
 function getSettings() {
   return { ...defaultSettings(), ...readJson(SETTINGS_FILE, defaultSettings()) };
+}
+
+function defaultVisits() {
+  return { total: 0, pageViews: 0, lastVisitAt: null };
+}
+
+function getVisits() {
+  return { ...defaultVisits(), ...readJson(VISITS_FILE, defaultVisits()) };
 }
 
 function createMailer() {
@@ -88,7 +98,7 @@ function createMailer() {
 
 function satisfactionEmailContent(template, customerName, settings) {
   const name = customerName?.trim() || 'klant';
-  const company = settings.companyName || 'Lumira Schoonmaken';
+  const company = settings.companyName || 'LUMIRAschoon';
   const contactUrl = `${process.env.SITE_URL || 'http://localhost:3000'}/contact.html?type=review`;
 
   if (template === 'in_progress') {
@@ -327,7 +337,8 @@ app.get('/api/media', (req, res) => {
 
 app.get('/api/settings', (_req, res) => {
   const settings = getSettings();
-  res.json({
+  const visits = getVisits();
+  const payload = {
     logo: settings.logo,
     companyName: settings.companyName,
     tagline: settings.tagline,
@@ -338,7 +349,46 @@ app.get('/api/settings', (_req, res) => {
     facebook: settings.facebook,
     instagram: settings.instagram,
     linkedin: settings.linkedin,
-    twitter: settings.twitter
+    twitter: settings.twitter,
+    showVisitorCount: Boolean(settings.showVisitorCount)
+  };
+  if (settings.showVisitorCount) {
+    payload.visitorCount = Number(visits.total) || 0;
+  }
+  res.json(payload);
+});
+
+// Public: record a website visit (once per browser session from the client)
+app.post('/api/visits', (req, res) => {
+  const visits = getVisits();
+  const now = new Date().toISOString();
+  visits.pageViews = (Number(visits.pageViews) || 0) + 1;
+
+  const isSession = req.body && req.body.session === true;
+  if (isSession) {
+    visits.total = (Number(visits.total) || 0) + 1;
+    visits.lastVisitAt = now;
+  }
+
+  writeJson(VISITS_FILE, visits);
+
+  const settings = getSettings();
+  const response = { success: true };
+  if (settings.showVisitorCount) {
+    response.visitorCount = visits.total;
+  }
+  res.json(response);
+});
+
+app.get('/api/visits', (_req, res) => {
+  const settings = getSettings();
+  if (!settings.showVisitorCount) {
+    return res.json({ showVisitorCount: false });
+  }
+  const visits = getVisits();
+  res.json({
+    showVisitorCount: true,
+    visitorCount: Number(visits.total) || 0
   });
 });
 
@@ -580,8 +630,45 @@ app.put('/api/admin/settings', requireAuth, (req, res) => {
   fields.forEach((field) => {
     if (req.body[field] !== undefined) settings[field] = String(req.body[field]).trim();
   });
+  if (req.body.showVisitorCount !== undefined) {
+    settings.showVisitorCount = parseBool(req.body.showVisitorCount);
+  }
   writeJson(SETTINGS_FILE, settings);
   res.json({ success: true, settings });
+});
+
+app.get('/api/admin/visits', requireAuth, (_req, res) => {
+  const visits = getVisits();
+  const settings = getSettings();
+  res.json({
+    success: true,
+    total: Number(visits.total) || 0,
+    pageViews: Number(visits.pageViews) || 0,
+    lastVisitAt: visits.lastVisitAt || null,
+    showVisitorCount: Boolean(settings.showVisitorCount)
+  });
+});
+
+app.put('/api/admin/visits', requireAuth, (req, res) => {
+  const settings = getSettings();
+  if (req.body.showVisitorCount !== undefined) {
+    settings.showVisitorCount = parseBool(req.body.showVisitorCount);
+    writeJson(SETTINGS_FILE, settings);
+  }
+
+  const visits = getVisits();
+  if (req.body.reset === true) {
+    writeJson(VISITS_FILE, defaultVisits());
+  }
+
+  const updated = getVisits();
+  res.json({
+    success: true,
+    total: Number(updated.total) || 0,
+    pageViews: Number(updated.pageViews) || 0,
+    lastVisitAt: updated.lastVisitAt || null,
+    showVisitorCount: Boolean(settings.showVisitorCount)
+  });
 });
 
 // ─── Admin: Submissions & notifications ────────────────────────────

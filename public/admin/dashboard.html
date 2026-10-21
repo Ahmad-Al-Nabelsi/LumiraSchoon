@@ -15,7 +15,7 @@
 <body class="admin-body">
   <div class="admin-layout">
     <aside class="admin-sidebar">
-      <div class="admin-sidebar-brand">Schoon<span>maken</span> Admin</div>
+      <div class="admin-sidebar-brand">LUMIRA<span>schoon</span> Admin</div>
       <nav class="admin-nav">
         <a href="#" class="admin-nav-link active" data-tab="announcements">
           <i class="bi bi-megaphone"></i> Nieuws & Aanbiedingen
@@ -34,6 +34,9 @@
         </a>
         <a href="#" class="admin-nav-link" data-tab="logo">
           <i class="bi bi-image"></i> Logo
+        </a>
+        <a href="#" class="admin-nav-link" data-tab="visits">
+          <i class="bi bi-bar-chart"></i> Bezoekers
         </a>
         <a href="../index.html" class="admin-nav-link" target="_blank">
           <i class="bi bi-globe"></i> Bekijk website
@@ -234,6 +237,46 @@
               </form>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Visits -->
+      <div class="tab-panel" id="tab-visits">
+        <div class="admin-card">
+          <h5><i class="bi bi-bar-chart me-2"></i>Website bezoekers</h5>
+          <p class="text-muted small">Hier ziet u hoeveel bezoekers de website hebben geopend. U kunt het aantal ook op de openbare site tonen.</p>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100">
+                <div class="text-muted small">Bezoeken (sessies)</div>
+                <div class="fs-2 fw-bold" id="visitsTotal">0</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100">
+                <div class="text-muted small">Paginabezoeken</div>
+                <div class="fs-2 fw-bold" id="visitsPageViews">0</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100">
+                <div class="text-muted small">Laatste bezoek</div>
+                <div class="fs-6 fw-semibold mt-2" id="visitsLastAt">—</div>
+              </div>
+            </div>
+          </div>
+          <form id="visitsForm" class="row g-3 align-items-end" style="max-width:640px">
+            <div class="col-md-8">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="showVisitorCount">
+                <label class="form-check-label" for="showVisitorCount">Toon bezoekersaantal op de openbare website</label>
+              </div>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+              <button type="submit" class="btn btn-primary rounded-pill">Opslaan</button>
+              <button type="button" class="btn btn-outline-danger rounded-pill" id="resetVisitsBtn">Reset</button>
+            </div>
+          </form>
         </div>
       </div>
 

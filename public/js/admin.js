@@ -98,6 +98,9 @@ async function initDashboard() {
       if (tab === 'notifications') {
         await markAllSubmissionsRead();
       }
+      if (tab === 'visits') {
+        await loadVisits();
+      }
     });
   });
 
@@ -113,6 +116,7 @@ async function initDashboard() {
   loadLogo();
   loadSubmissions();
   loadSocialSettings();
+  loadVisits();
 
   document.getElementById('announcementForm').addEventListener('submit', saveAnnouncement);
   document.getElementById('mediaForm').addEventListener('submit', saveMedia);
@@ -120,6 +124,8 @@ async function initDashboard() {
   document.getElementById('deleteLogoBtn').addEventListener('click', deleteLogo);
   document.getElementById('satisfactionEmailForm').addEventListener('submit', sendSatisfactionEmail);
   document.getElementById('socialForm').addEventListener('submit', saveSocialSettings);
+  document.getElementById('visitsForm').addEventListener('submit', saveVisitsSettings);
+  document.getElementById('resetVisitsBtn').addEventListener('click', resetVisits);
 }
 
 // ─── Announcements ─────────────────────────────────────────────────
@@ -559,6 +565,48 @@ async function saveSocialSettings(e) {
   };
   const { data } = await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify(body) });
   if (data.success) showToast('Social media instellingen opgeslagen.');
+}
+
+// ─── Visits ────────────────────────────────────────────────────────
+
+function renderVisits(data) {
+  document.getElementById('visitsTotal').textContent = String(data.total || 0);
+  document.getElementById('visitsPageViews').textContent = String(data.pageViews || 0);
+  document.getElementById('visitsLastAt').textContent = data.lastVisitAt
+    ? formatDate(data.lastVisitAt)
+    : '—';
+  document.getElementById('showVisitorCount').checked = Boolean(data.showVisitorCount);
+}
+
+async function loadVisits() {
+  const { data } = await api('/api/admin/visits');
+  if (data.success) renderVisits(data);
+}
+
+async function saveVisitsSettings(e) {
+  e.preventDefault();
+  const { data } = await api('/api/admin/visits', {
+    method: 'PUT',
+    body: JSON.stringify({
+      showVisitorCount: document.getElementById('showVisitorCount').checked
+    })
+  });
+  if (data.success) {
+    renderVisits(data);
+    showToast('Bezoekersinstellingen opgeslagen.');
+  }
+}
+
+async function resetVisits() {
+  if (!confirm('Weet u zeker dat u de bezoekersstatistieken wilt resetten?')) return;
+  const { data } = await api('/api/admin/visits', {
+    method: 'PUT',
+    body: JSON.stringify({ reset: true })
+  });
+  if (data.success) {
+    renderVisits(data);
+    showToast('Bezoekersstatistieken gereset.');
+  }
 }
 
 function esc(str) {

@@ -279,11 +279,11 @@ body {
 }
 
 .navbar-brand-text .brand-secondary {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.2rem;
+  font-weight: 700;
   color: var(--accent);
-  margin-left: 0.4rem;
-  letter-spacing: 0.02em;
+  margin-left: 0;
+  letter-spacing: 0.01em;
 }
 
 .gallery-item {
@@ -967,6 +967,16 @@ footer h5 {
   color: #fff;
   font-weight: 700;
   margin-bottom: 1.25rem;
+}
+
+.site-footer-company .brand-primary {
+  font-weight: 700;
+  color: #fff;
+}
+
+.site-footer-company .brand-secondary {
+  font-weight: 400;
+  color: var(--accent);
 }
 
 footer a {

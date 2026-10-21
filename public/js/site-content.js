@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuickReviewForm();
   loadSocialLinks();
   initFloatingWidget();
+  trackWebsiteVisit();
 });
 
 async function loadSiteLogo() {
@@ -23,11 +24,10 @@ async function loadSiteLogo() {
 }
 
 function renderNavbarBrand(brand, settings) {
-  const company = settings.companyName || 'Lumira Schoonmaken';
+  const company = settings.companyName || 'LUMIRAschoon';
   const nameHtml = `
     <span class="navbar-brand-text">
-      <span class="brand-primary">LUMIRA</span>
-      <span class="brand-secondary">Schoonmaken</span>
+      <span class="brand-primary">LUMIRA</span><span class="brand-secondary">schoon</span>
     </span>
   `;
 
@@ -39,11 +39,11 @@ function renderNavbarBrand(brand, settings) {
 }
 
 function applySiteBranding(settings) {
-  const company = settings.companyName || 'Lumira Schoonmaken';
+  const company = settings.companyName || 'LUMIRAschoon';
   const tagline = settings.tagline || 'Professionele schoonmaak met oog voor detail';
 
   document.querySelectorAll('.site-footer-company').forEach((el) => {
-    el.textContent = company;
+    el.innerHTML = '<span class="brand-primary">LUMIRA</span><span class="brand-secondary">schoon</span>';
   });
 
   document.querySelectorAll('.site-footer-desc').forEach((el) => {
@@ -54,9 +54,44 @@ function applySiteBranding(settings) {
     el.textContent = `© ${new Date().getFullYear()} ${company}. Alle rechten voorbehouden.`;
   });
 
+  renderVisitorCount(settings);
+
   document.querySelectorAll('.site-footer-contact').forEach((el) => {
     el.innerHTML = buildContactListHtml(settings);
   });
+}
+
+function renderVisitorCount(settings) {
+  document.querySelectorAll('.site-visitor-count').forEach((el) => {
+    if (settings.showVisitorCount) {
+      const count = Number(settings.visitorCount) || 0;
+      el.textContent = `${count.toLocaleString('nl-NL')} bezoekers`;
+      el.classList.remove('d-none');
+    } else {
+      el.textContent = '';
+      el.classList.add('d-none');
+    }
+  });
+}
+
+async function trackWebsiteVisit() {
+  const SESSION_KEY = 'lumiraVisitSession';
+  const isNewSession = !sessionStorage.getItem(SESSION_KEY);
+  if (isNewSession) sessionStorage.setItem(SESSION_KEY, '1');
+
+  try {
+    const res = await fetch('/api/visits', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session: isNewSession })
+    });
+    const data = await res.json();
+    if (data.visitorCount !== undefined) {
+      renderVisitorCount({ showVisitorCount: true, visitorCount: data.visitorCount });
+    }
+  } catch {
+    /* ignore tracking errors */
+  }
 
   const addrEl = document.getElementById('contactAddress');
   if (addrEl && settings.address) {
