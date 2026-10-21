@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "type": "image",
+    "title": "Hero achtergrond",
+    "alt": "Professionele schoonmaak",
+    "url": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1920&q=80",
+    "placement": "hero",
+    "active": true,
+    "order": 1,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "type": "image",
+    "title": "Ons team",
+    "alt": "Ons schoonmaakteam",
+    "url": "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=800&q=80",
+    "placement": "about",
+    "active": true,
+    "order": 1,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  }
+]

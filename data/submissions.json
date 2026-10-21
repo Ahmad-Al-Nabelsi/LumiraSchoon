@@ -1,0 +1,58 @@
+[
+  {
+    "id": 4,
+    "read": true,
+    "published": true,
+    "createdAt": "2026-07-08T16:19:41.718Z",
+    "type": "review",
+    "name": "yy",
+    "email": "yy@gmail.com",
+    "phone": "",
+    "service": "Algemeen",
+    "message": "hhh",
+    "rating": 4,
+    "preferredDate": null
+  },
+  {
+    "id": 3,
+    "read": true,
+    "published": true,
+    "createdAt": "2026-07-08T16:18:24.245Z",
+    "type": "review",
+    "name": "gg",
+    "email": "gg@gmail.com",
+    "phone": "",
+    "service": "Algemeen",
+    "message": "vv",
+    "rating": 4,
+    "preferredDate": null
+  },
+  {
+    "id": 2,
+    "read": true,
+    "published": true,
+    "createdAt": "2026-07-08T16:16:34.723Z",
+    "type": "review",
+    "name": "ww",
+    "email": "ww@gmail.com",
+    "phone": "",
+    "service": "Algemeen",
+    "message": "bbbbb",
+    "rating": 5,
+    "preferredDate": null
+  },
+  {
+    "id": 1,
+    "read": true,
+    "published": true,
+    "createdAt": "2026-07-08T15:55:18.510Z",
+    "type": "review",
+    "name": "ss",
+    "email": "ss@gmail.com",
+    "phone": "",
+    "service": "Algemeen",
+    "message": "ddddddddd",
+    "rating": 5,
+    "preferredDate": null
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "name": "schoonmaken",
+  "version": "1.0.0",
+  "description": "Website voor schoonmaakbedrijf Schoonmaken BV",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "schoonmaken",
+    "cleaning",
+    "website"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.2.0",
+    "nodemailer": "^9.0.3"
+  }
+}

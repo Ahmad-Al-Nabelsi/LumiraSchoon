@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lumira">
+  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <!-- Bold L -->
+  <path d="M16 12 V48 H44" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- House block (thicker, readable at 16–32px) -->
+  <path d="M28 30 L40 18 L52 30 V46 H28 Z" fill="#1d4ed8"/>
+  <path d="M34 46 V36 H46 V46" fill="#0b1220"/>
+  <!-- Green swoosh -->
+  <path d="M48 14 A24 24 0 0 1 56 42" fill="none" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Sparkle -->
+  <circle cx="44" cy="12" r="3.2" fill="#a3e635"/>
+</svg>

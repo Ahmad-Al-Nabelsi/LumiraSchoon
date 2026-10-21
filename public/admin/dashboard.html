@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../js/theme.js"></script>
+  <title>Dashboard | Lumira Schoonmaken Admin</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">Schoon<span>maken</span> Admin</div>
+      <nav class="admin-nav">
+        <a href="#" class="admin-nav-link active" data-tab="announcements">
+          <i class="bi bi-megaphone"></i> Nieuws & Aanbiedingen
+        </a>
+        <a href="#" class="admin-nav-link" data-tab="media">
+          <i class="bi bi-images"></i> Foto's & Video's
+        </a>
+        <a href="#" class="admin-nav-link" data-tab="notifications">
+          <i class="bi bi-bell"></i> Meldingen <span class="badge bg-danger ms-1 d-none" id="unreadBadge">0</span>
+        </a>
+        <a href="#" class="admin-nav-link" data-tab="email">
+          <i class="bi bi-envelope-paper"></i> Klant e-mail
+        </a>
+        <a href="#" class="admin-nav-link" data-tab="social">
+          <i class="bi bi-share"></i> Social media
+        </a>
+        <a href="#" class="admin-nav-link" data-tab="logo">
+          <i class="bi bi-image"></i> Logo
+        </a>
+        <a href="../index.html" class="admin-nav-link" target="_blank">
+          <i class="bi bi-globe"></i> Bekijk website
+        </a>
+        <a href="#" class="admin-nav-link" id="logoutBtn">
+          <i class="bi bi-box-arrow-left"></i> Uitloggen
+        </a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h2 class="fw-bold mb-0">Dashboard</h2>
+          <p class="text-muted mb-0">Beheer website-inhoud</p>
+        </div>
+        <span class="badge bg-success" id="adminUserBadge"></span>
+      </div>
+
+      <!-- Announcements -->
+      <div class="tab-panel active" id="tab-announcements">
+        <div class="admin-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="bi bi-megaphone me-2"></i>Nieuws & Aanbiedingen (Ticker)</h5>
+            <button class="btn btn-primary btn-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#announcementModal" onclick="openAnnouncementForm()">
+              <i class="bi bi-plus-lg me-1"></i>Toevoegen
+            </button>
+          </div>
+          <p class="text-muted small">Deze berichten verschijnen in het carousel-vak op de homepage en op de pagina <a href="../nieuws.html" target="_blank">nieuws.html</a>.</p>
+          <div class="table-responsive">
+            <table class="table admin-table">
+              <thead>
+                <tr>
+                  <th>Titel</th>
+                  <th>Tekst</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Acties</th>
+                </tr>
+              </thead>
+              <tbody id="announcementsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media -->
+      <div class="tab-panel" id="tab-media">
+        <div class="admin-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="bi bi-images me-2"></i>Foto's & Video's</h5>
+            <button class="btn btn-primary btn-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#mediaModal" onclick="openMediaForm()">
+              <i class="bi bi-plus-lg me-1"></i>Toevoegen
+            </button>
+          </div>
+          <p class="text-muted small">Beheer afbeeldingen en video's op de website (hero, over ons, galerij).</p>
+          <div class="table-responsive">
+            <table class="table admin-table">
+              <thead>
+                <tr>
+                  <th>Voorbeeld</th>
+                  <th>Titel</th>
+                  <th>Type</th>
+                  <th>Plaatsing</th>
+                  <th>Status</th>
+                  <th>Acties</th>
+                </tr>
+              </thead>
+              <tbody id="mediaTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="tab-panel" id="tab-notifications">
+        <div class="admin-card">
+          <h5><i class="bi bi-bell me-2"></i>Meldingen van bezoekers</h5>
+          <p class="text-muted small">Offertes, klachten, beoordelingen, afspraken en algemene berichten.</p>
+          <div class="table-responsive">
+            <table class="table admin-table">
+              <thead>
+                <tr>
+                  <th>Datum</th>
+                  <th>Type</th>
+                  <th>Naam</th>
+                  <th>Contact</th>
+                  <th>Bericht</th>
+                  <th>Status</th>
+                  <th>Acties</th>
+                </tr>
+              </thead>
+              <tbody id="submissionsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer email -->
+      <div class="tab-panel" id="tab-email">
+        <div class="admin-card">
+          <h5><i class="bi bi-envelope-paper me-2"></i>Tevredenheids-e-mail versturen</h5>
+          <p class="text-muted small">Stuur een kant-en-klare e-mail naar een klant over tevredenheid over afgerond of lopend werk.</p>
+          <form id="satisfactionEmailForm" class="row g-3" style="max-width:600px">
+            <div class="col-12">
+              <label class="form-label">E-mailadres klant *</label>
+              <input type="email" class="form-control" id="customerEmail" required placeholder="klant@voorbeeld.nl">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Naam klant</label>
+              <input type="text" class="form-control" id="customerName" placeholder="Jan Jansen">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Type e-mail</label>
+              <select class="form-select" id="emailTemplate">
+                <option value="completed">Afgerond werk — tevredenheid</option>
+                <option value="in_progress">Lopend werk — tevredenheid</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary rounded-pill">
+                <i class="bi bi-send me-1"></i>Verstuur e-mail
+              </button>
+            </div>
+            <div class="col-12">
+              <div id="emailPreview" class="alert alert-light d-none small"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Social media -->
+      <div class="tab-panel" id="tab-social">
+        <div class="admin-card">
+          <h5><i class="bi bi-share me-2"></i>Social media & contact</h5>
+          <p class="text-muted small">Deze links verschijnen op de contactpagina en in het zwevende contactmenu.</p>
+          <form id="socialForm" class="row g-3" style="max-width:600px">
+            <div class="col-md-6">
+              <label class="form-label">Telefoon</label>
+              <input type="text" class="form-control" id="setPhone" placeholder="+31 6 27120268">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">E-mail</label>
+              <input type="email" class="form-control" id="setEmail" placeholder="lumiraschoon@gmail.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">WhatsApp (nummer)</label>
+              <input type="text" class="form-control" id="setWhatsapp" placeholder="31640455751">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Facebook URL</label>
+              <input type="url" class="form-control" id="setFacebook" placeholder="https://facebook.com/...">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Instagram URL</label>
+              <input type="url" class="form-control" id="setInstagram" placeholder="https://instagram.com/...">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">LinkedIn URL</label>
+              <input type="url" class="form-control" id="setLinkedin" placeholder="https://linkedin.com/...">
+            </div>
+            <div class="col-12">
+              <label class="form-label">X (Twitter) URL</label>
+              <input type="url" class="form-control" id="setTwitter" placeholder="https://x.com/...">
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary rounded-pill">Opslaan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Logo -->
+      <div class="tab-panel" id="tab-logo">
+        <div class="admin-card">
+          <h5><i class="bi bi-image me-2"></i>Bedrijfslogo</h5>
+          <p class="text-muted small">Upload een logo dat in de navigatiebalk op alle pagina's wordt getoond.</p>
+          <div class="row align-items-center g-4">
+            <div class="col-md-4">
+              <div class="logo-preview-box" id="logoPreview">
+                <span class="text-muted small">Geen logo</span>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <form id="logoForm">
+                <div class="mb-3">
+                  <label class="form-label">Logo uploaden (PNG, JPG, SVG — max 2MB)</label>
+                  <input type="file" class="form-control" id="logoFile" accept="image/*">
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-primary rounded-pill">
+                    <i class="bi bi-upload me-1"></i>Logo opslaan
+                  </button>
+                  <button type="button" class="btn btn-outline-danger rounded-pill" id="deleteLogoBtn">
+                    <i class="bi bi-trash me-1"></i>Logo verwijderen
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Announcement Modal -->
+  <div class="modal fade" id="announcementModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="announcementModalTitle">Bericht toevoegen</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="announcementForm">
+          <div class="modal-body">
+            <input type="hidden" id="announcementId">
+            <div class="mb-3">
+              <label class="form-label">Titel</label>
+              <input type="text" class="form-control" id="announcementTitle" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Tekst (scrollende balk)</label>
+              <textarea class="form-control" id="announcementText" rows="2" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Type</label>
+              <select class="form-select" id="announcementType">
+                <option value="news">Nieuws</option>
+                <option value="offer">Aanbieding</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Link (optioneel — knop op nieuwspagina)</label>
+              <input type="text" class="form-control" id="announcementLink" placeholder="contact.html">
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="announcementActive" checked>
+              <label class="form-check-label" for="announcementActive">Actief (zichtbaar op website)</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
+            <button type="submit" class="btn btn-primary">Opslaan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Modal -->
+  <div class="modal fade" id="mediaModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mediaModalTitle">Media toevoegen</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="mediaForm">
+          <div class="modal-body">
+            <input type="hidden" id="mediaId">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Titel</label>
+                <input type="text" class="form-control" id="mediaTitle" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Alt-tekst</label>
+                <input type="text" class="form-control" id="mediaAlt">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Type</label>
+                <select class="form-select" id="mediaType">
+                  <option value="image">Afbeelding</option>
+                  <option value="video">Video</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Plaatsing</label>
+                <select class="form-select" id="mediaPlacement">
+                  <option value="hero">Hero (homepage)</option>
+                  <option value="about">Over Ons pagina</option>
+                  <option value="gallery">Galerij (homepage)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Volgorde</label>
+                <input type="number" class="form-control" id="mediaOrder" value="1" min="1">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Bestand uploaden</label>
+                <input type="file" class="form-control" id="mediaFile" accept="image/*,video/*">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Of externe URL</label>
+                <input type="url" class="form-control" id="mediaUrl" placeholder="https://...">
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="mediaActive" checked>
+                  <label class="form-check-label" for="mediaActive">Actief</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
+            <button type="submit" class="btn btn-primary">Opslaan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

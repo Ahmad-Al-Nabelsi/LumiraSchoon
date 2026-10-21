@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lumira Schoonmaken">
+  <defs>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#d1d5db"/>
+      <stop offset="100%" stop-color="#6b7280"/>
+    </linearGradient>
+    <linearGradient id="metal-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="swoosh-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="swoosh-green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#a3e635"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#soft-shadow)">
+    <!-- Icon group -->
+    <g transform="translate(256 118)">
+      <path d="M-72 56 V-52" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
+      <path d="M-72 56 V-52" fill="none" stroke="url(#metal-light)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-72 18 H-18" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
+      <path d="M-72 18 H-18" fill="none" stroke="url(#metal-light)" stroke-width="10" stroke-linecap="round"/>
+
+      <!-- House in L -->
+      <path d="M-58 -8 L-38 -28 L-18 -8 V8 H-58 Z" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M-58 -8 L-38 -24 L-18 -8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-48 8 V-2 H-28 V8" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+      <line x1="-38" y1="-2" x2="-38" y2="8" stroke="#cbd5e1" stroke-width="1.5"/>
+      <line x1="-48" y1="3" x2="-28" y2="3" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Sparkles -->
+      <path d="M-32 -42 L-30 -36 L-24 -34 L-30 -32 L-32 -26 L-34 -32 L-40 -34 L-34 -36 Z" fill="#a3e635"/>
+      <path d="M-46 -48 L-45 -44 L-41 -43 L-45 -42 L-46 -38 L-47 -42 L-51 -43 L-47 -44 Z" fill="#ffffff"/>
+      <path d="M-18 -44 L-17 -40 L-13 -39 L-17 -38 L-18 -34 L-19 -38 L-23 -39 L-19 -40 Z" fill="#38bdf8"/>
+
+      <!-- Blue arc swoosh -->
+      <path d="M-88 -18 A78 78 0 0 1 12 -38" fill="none" stroke="url(#swoosh-blue)" stroke-width="6" stroke-linecap="round"/>
+      <!-- Green swoosh -->
+      <path d="M-82 42 A70 70 0 0 0 8 28" fill="none" stroke="url(#swoosh-green)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Base wave -->
+      <path d="M-76 52 Q-38 44 0 52" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    </g>
+
+    <!-- Lumira -->
+    <text x="256" y="248" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="url(#metal)" letter-spacing="1">Lumira</text>
+    <text x="256" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.5">Lumira</text>
+
+    <!-- SCHOONMAKEN + rules -->
+    <line x1="108" y1="278" x2="168" y2="278" stroke="#38bdf8" stroke-width="2.5"/>
+    <line x1="344" y1="278" x2="404" y2="278" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="256" y="292" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#38bdf8" letter-spacing="6">SCHOONMAKEN</text>
+
+    <!-- Tagline -->
+    <line x1="72" y1="328" x2="118" y2="328" stroke="#84cc16" stroke-width="2"/>
+    <line x1="394" y1="328" x2="440" y2="328" stroke="#84cc16" stroke-width="2"/>
+    <text x="256" y="338" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-style="italic" fill="#475569">Professionele schoonmaak met oog voor detail</text>
+  </g>
+</svg>
